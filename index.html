@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pedido de Pasta</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icon.png">
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#e6e6e6;
+}
+
+/* CONTENEDOR GENERAL */
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+/* LADO IZQUIERDO (IMAGEN) */
+
+.izquierda{
+    width:60%;
+    background:#f5f5f5;
+    text-align:center;
+    padding:40px;
+}
+
+.logo{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.logo span{
+    font-size:14px;
+    display:block;
+    color:#666;
+}
+
+.imagen-pasta{
+    width:90%;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+}
+
+/* LADO DERECHO (FORMULARIO) */
+
+.derecha{
+    width:40%;
+    background:#f2f2f2;
+    padding:40px;
+}
+
+h2{
+    text-align:center;
+    color:#7a1f1f;
+}
+
+.precio{
+    text-align:center;
+    font-size:22px;
+    color:#7a1f1f;
+    margin-bottom:20px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input, select{
+    padding:8px;
+    margin-top:5px;
+}
+
+button{
+    margin-top:20px;
+    padding:10px;
+    background:#7a1f1f;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#a42a2a;
+}
+
+.pastas{
+display:flex;
+justify-content:center;
+gap:15px;
+margin:20px 0;
+}
+
+.pasta{
+text-align:center;
+}
+
+.pasta img{
+width:100px;
+height:70px;
+object-fit:cover;
+border-radius:8px;
+box-shadow:0px 2px 6px rgba(0,0,0,0.3);
+transition:0.3s;
+cursor:pointer;
+}
+
+.pasta img:hover{
+transform:scale(1.1);
+}
+
+.pasta p{
+margin-top:5px;
+font-size:14px;
+font-weight:bold;
+color:#7a1f1f;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LADO IZQUIERDO -->
+
+<div class="izquierda">
+
+<img class="imagen-pasta" src="plantilla.jpg" alt="Pasta italiana">
+
+</div>
+
+
+<!-- LADO DERECHO -->
+
+<div class="derecha">
+
+<h2>Realiza tu pedido</h2>
+
+<div class="precio">
+Todas las pastas a $185.00
+</div>
+
+<p></p>
+<div class="pastas">
+
+<div class="pasta">
+<img src="alfredo.jpg" alt="Alfredo">
+<p>Alfredo</p>
+</div>
+
+<div class="pasta">
+<img src="pesto.jpg" alt="Pesto">
+<p>Pesto</p>
+</div>
+
+<div class="pasta">
+<img src="putanessca.jpg" alt="Puttanesca">
+<p>Puttanesca</p>
+</div>
+
+</div>
+<p></p>
+<form id="pedidoForm">
+
+<label>Pasta</label>
+
+<select id="pasta">
+<option>Alfredo</option>
+<option>Pesto</option>
+<option>Puttanesca</option>
+</select>
+
+<label>Nombre</label>
+<input type="text" placeholder="Nombre" id="nombre" required>
+
+<label>Dirección</label>
+<input type="text" placeholder="Dirección" id="direccion" required>
+
+<label>Teléfono</label>
+<input type="text" placeholder="Teléfono" id="telefono" required>
+
+<button>Enviar Pedido</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const url = "https://script.google.com/macros/s/AKfycbzXv0z2xcquAmc9DOJJVEa3yViSB4hO2qhwE2CSebOlR30qLYA9dJDY2z9HJ2B4VMXEZQ/exec";
+
+document.getElementById("pedidoForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const datos = {
+pasta: document.getElementById("pasta").value,
+nombre: document.getElementById("nombre").value,
+direccion: document.getElementById("direccion").value,
+telefono: document.getElementById("telefono").value
+};
+
+fetch(url,{
+method:"POST",
+body: JSON.stringify(datos)
+})
+.then(res => res.text())
+.then(data=>{
+alert("Pedido enviado correctamente");
+document.getElementById("pedidoForm").reset();
+});
+
+});
+
+</script>
+
+</body>
+</html>
